@@ -69,7 +69,7 @@ const SECURITY_HEADERS = {
   'X-Permitted-Cross-Domain-Policies': 'none',
   'Cross-Origin-Resource-Policy': 'cross-origin',
   // CSP on Worker JSON/HTML responses — defense in depth, esp. for /logs etc.
-  'Content-Security-Policy':     "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.r2.dev; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self';",
+  'Content-Security-Policy':     "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.r2.dev; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self';",
 };
 
 // ─── KV: access log ──────────────────────────────────────────────────────────
