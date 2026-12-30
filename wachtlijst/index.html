@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De wachtlijst | Battonaasje</title>
+<meta name="description" content="De eerste 100 mensen op de wachtlijst van Battonaasje zien elk aanbod als eerste. Alleen voor 18 jaar en ouder.">
+<meta property="og:title" content="De wachtlijst van Battonaasje">
+<meta property="og:description" content="De eerste 100 mensen zien elk aanbod als eerste.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://battonaasje.nl/wachtlijst/">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1a1714">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; base-uri 'none'">
+<link rel="canonical" href="https://battonaasje.nl/wachtlijst/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--ink:#1a1714;--paper:#f2ede4;--aged:#e8e2d6;--ghost:#c8c0b0;--soft:#5f584c;--line:#756d60;--fout:#93402f;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 'Courier Prime','Courier New',monospace;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.logo{font-family:var(--serif);font-weight:300;font-variant-ligatures:none}
+a{color:inherit}a:hover{color:var(--soft)}
+button,input{font:inherit;color:inherit;border-radius:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+
+.poort{min-height:100vh;min-height:100dvh;padding:48px 24px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);text-align:center}
+.poort form,.poort noscript{width:100%;max-width:440px;display:flex;flex-direction:column;gap:28px}
+.poort .logo{font-size:32px;letter-spacing:.2em;padding-left:.2em;line-height:1.2}
+.poort hr{width:60px;border:0;border-top:1px solid #8c8478;align-self:center}
+.poort h1{font:400 18px/1.6 'Courier Prime','Courier New',monospace}
+.datum{border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.datum input{width:100%;height:56px;border:0;border-bottom:1px solid #8c8478;background:none;text-align:center;font-size:20px}
+.datum input::placeholder{color:#a39a8b;opacity:1}
+.poort button{min-height:56px;border:0;background:var(--paper);color:var(--ink);cursor:pointer}
+.poort .fout{color:#e2a28f}
+.poort small{font-size:14px;color:#a39a8b}
+
+header{border-bottom:1px solid var(--ghost)}
+header .wrap,footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding-top:14px;padding-bottom:14px}
+header a,footer a{min-height:44px;display:flex;align-items:center}
+header a{font-size:15px}
+header .logo{font-size:20px;letter-spacing:.3em;text-decoration:none}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:56px clamp(40px,7vw,96px);padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(56px,7vw,96px)}
+.top>*{flex:1 1 320px;min-width:0}
+.top h1{font-size:clamp(42px,5.8vw,76px);line-height:1;letter-spacing:.06em;margin-bottom:28px}
+.top h1:focus{outline:0}
+.intro{max-width:480px;font-size:18px;margin-bottom:28px}
+#aanmelden{max-width:480px;display:flex;flex-direction:column;gap:22px}
+.veld label{display:block;font-size:14px;color:var(--soft)}
+.veld input{width:100%;height:48px;border:0;border-bottom:1px solid var(--line);background:none;font-size:18px}
+.veld input::placeholder{color:var(--line);opacity:1}
+[aria-invalid=true]{border-bottom-color:var(--fout)!important}
+.akkoord{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;padding:6px 0;line-height:1.5;cursor:pointer}
+.akkoord input{width:24px;height:24px;accent-color:var(--ink);cursor:pointer}
+.fout{font-size:15px;line-height:1.5;color:var(--fout)}
+.fout:not(:empty){padding-top:6px}
+.knop{min-height:56px;padding:0 28px;border:0;background:var(--ink);color:var(--paper);font-size:17px;cursor:pointer}
+a.knop{display:inline-flex;align-items:center;text-decoration:none}a.knop:hover{color:var(--paper)}
+.knop:hover,.poort button:hover{opacity:.85}.knop:disabled{opacity:.6;cursor:wait}
+.klein{font-size:14px;color:var(--soft)}
+.val{position:absolute;left:-9999px}
+#gelukt .mail{overflow-wrap:anywhere}
+
+.vel{position:relative;overflow:hidden;background:var(--aged);border:1px solid var(--ghost);padding:32px clamp(22px,3vw,40px) 44px;transform:rotate(1.4deg)}
+.vel svg{position:absolute;right:-34px;bottom:-30px;width:230px;height:230px}
+.vel .kop{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:14px;font-size:15px}
+.vel .kop b{font:300 26px/1.2 var(--serif)}
+.vel i{display:block;position:relative;height:44px;border-bottom:1px solid var(--ghost)}
+.vel .naam{position:relative;height:52px;border-bottom:1px solid var(--ghost);display:flex;align-items:flex-end;padding-bottom:6px;font-size:24px;line-height:1.2;white-space:nowrap;overflow:hidden;color:var(--line)}
+.vel .naam.in{color:var(--ink)}
+.vel .naam::after{content:"";flex:none;width:12px;height:24px;margin-left:4px;background:var(--ink)}
+
+.zo{border-top:1px solid var(--ghost)}
+.zo .wrap,.wie .wrap{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(48px,6vw,80px)}
+h2{font-size:40px;line-height:1.15}
+.zo ol{list-style:none;display:flex;flex-wrap:wrap;gap:32px 40px;margin-top:36px}
+.zo li{flex:1 1 260px;border-top:1px solid var(--ink);padding-top:20px;color:#3a3528}
+.zo li span{font-size:15px;color:var(--soft)}
+.zo h3{font-size:28px;line-height:1.15;margin:8px 0;color:var(--ink)}
+.wie{background:var(--ink);color:var(--paper)}
+.wie .wrap{display:flex;flex-wrap:wrap;gap:20px 96px}
+.wie h2{flex:1 1 280px}.wie p{flex:1 1 320px;min-width:0;font-size:17px;line-height:1.7}
+footer{border-top:1px solid var(--ghost);font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
+</style>
+</head>
+<body>
+
+<div class="poort" id="poort">
+  <noscript>Zet JavaScript aan om je leeftijd te bevestigen en de wachtlijst te openen.</noscript>
+  <form id="leeftijd" novalidate>
+    <p class="logo">BATTONAASJE</p>
+    <hr>
+    <h1>Hier gaat het over wijn. Vul je geboortedatum in om verder te gaan.</h1>
+    <fieldset class="datum" aria-label="Geboortedatum" aria-describedby="fout-leeftijd">
+      <input id="dag" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Geboortedag" autocomplete="bday-day">
+      <input id="maand" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Geboortemaand" autocomplete="bday-month">
+      <input id="jaar" inputmode="numeric" maxlength="4" placeholder="JJJJ" aria-label="Geboortejaar" autocomplete="bday-year">
+    </fieldset>
+    <p class="fout" id="fout-leeftijd" role="alert"></p>
+    <button type="submit">Verder naar de wachtlijst</button>
+    <small>Alleen voor 18 jaar en ouder. Je geboortedatum wordt niet bewaard of verstuurd.</small>
+  </form>
+</div>
+
+<div id="pagina" hidden>
+<header>
+  <div class="wrap">
+    <a class="logo" href="/">BATTONAASJE</a>
+    <a href="https://instagram.com/battonaasje" rel="noopener">@battonaasje</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap top">
+    <div>
+      <div id="inschrijven">
+        <h1 tabindex="-1">DE<br>WACHTLIJST</h1>
+        <p class="intro">Ik zoek wijnen die niet schreeuwen, maar fluisteren. De eerste 100 mensen op deze lijst zien elk aanbod als eerste.</p>
+        <form id="aanmelden" action="https://formspree.io/f/mvzlyolj" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="Wachtlijst aanmelding | Battonaasje">
+          <input type="hidden" name="lijst" value="wachtlijst">
+          <p class="val" aria-hidden="true"><label>Laat dit veld leeg <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+          <div class="veld">
+            <label for="naam">Naam</label>
+            <input id="naam" name="naam" type="text" placeholder="jouw naam" autocomplete="name" maxlength="100" aria-describedby="fout-naam">
+            <p class="fout" id="fout-naam" role="alert"></p>
+          </div>
+          <div class="veld">
+            <label for="email">E-mailadres</label>
+            <input id="email" name="email" type="email" placeholder="jouw@email.nl" autocomplete="email" maxlength="254" aria-describedby="fout-email">
+            <p class="fout" id="fout-email" role="alert"></p>
+          </div>
+          <div>
+            <label class="akkoord">
+              <input id="toestemming" name="toestemming" type="checkbox" value="Ja, mail mij over de start van Battonaasje en over het wijnaanbod. Afmelden kan in elke mail." aria-describedby="fout-toestemming">
+              <span>Ja, mail mij over de start van Battonaasje en over het wijnaanbod. Afmelden kan in elke mail.</span>
+            </label>
+            <p class="fout" id="fout-toestemming" role="alert"></p>
+          </div>
+          <button class="knop" type="submit">Zet mij op de lijst</button>
+          <p class="fout" id="fout-versturen" role="alert"></p>
+          <p class="klein">Je naam en mailadres gebruik ik alleen voor deze lijst. Lees het <a href="/privacybeleid/">privacybeleid</a>.</p>
+        </form>
+      </div>
+      <div id="gelukt" hidden>
+        <h1 tabindex="-1">JE STAAT<br>EROP</h1>
+        <p class="intro">Bedankt, <span id="dank-naam"></span>. Zodra Battonaasje begint, krijg je een mail op <span class="mail" id="dank-email"></span>.</p>
+        <p class="intro">Tot die tijd vertel ik op Instagram over de wijnen die ik proef.</p>
+        <a class="knop" href="https://instagram.com/battonaasje" rel="noopener">Volg @battonaasje</a>
+      </div>
+    </div>
+
+    <div aria-hidden="true">
+      <div class="vel">
+        <svg viewBox="0 0 200 200" fill="none" stroke="#7b2f3b"><path d="M100 14c50-2 87 36 86 86-1 49-37 87-87 86-49-1-86-38-85-87 1-47 36-83 84-85z" stroke-width="5" opacity=".32"/><path d="M103 19c45 1 79 36 78 81-1 46-36 82-82 81-44-1-80-36-80-81 0-30 15-55 38-69" stroke-width="2" opacity=".4"/><path d="M178 66c12 29 9 62-10 88" stroke-width="8" opacity=".25" stroke-linecap="round"/></svg>
+        <div class="kop"><b>Battonaasje</b><span>de eerste 100</span></div>
+        <i></i><i></i>
+        <div class="naam" id="lijstnaam">jouw naam</div>
+        <i></i><i></i><i></i><i></i>
+      </div>
+    </div>
+  </div>
+
+  <section class="zo" id="uitleg">
+    <div class="wrap">
+      <h2>Zo werkt het</h2>
+      <ol>
+        <li><span>1</span><h3>Je schrijft je in</h3><p>Je naam en mailadres zijn genoeg. Je koopt niets en je zit nergens aan vast.</p></li>
+        <li><span>2</span><h3>Je krijgt een mail bij de start</h3><p>Daarin staat hoe je meedoet. Tot die tijd krijg je geen reclame.</p></li>
+        <li><span>3</span><h3>Je ziet het aanbod als eerste</h3><p>Elke wijn kies ik zelf, met het verhaal van de maker erbij.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="wie">
+    <div class="wrap">
+      <h2>Wie zit hierachter?</h2>
+      <p>Ik ben Kyran, assistent-sommelier uit Friesland. Battonaasje is een knipoog naar <em>bâtonnage</em>: het roeren van de droesem tijdens de rijping, waardoor een wijn meer diepgang krijgt.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="https://www.nix18.nl" rel="noopener"><span><strong>NIX18</strong> Geen alcohol onder de 18</span></a>
+    <nav aria-label="Juridisch"><a href="/privacybeleid/">Privacybeleid</a><a href="/cookiebeleid/">Cookiebeleid</a></nav>
+  </div>
+</footer>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  // Zelfde sleutel als de rest van de site: wie daar al 18+ bevestigde, hoeft het hier niet opnieuw te doen.
+  var SLEUTEL = 'battonaasje_age_verified';
+  function lees() { try { return sessionStorage.getItem(SLEUTEL); } catch (e) { return null; } }
+  function open(focus) {
+    $('poort').hidden = true;
+    $('pagina').hidden = false;
+    if (focus) document.querySelector('#inschrijven h1').focus();
+  }
+  if (lees() === 'true') open(false);
+
+  ['dag', 'maand', 'jaar'].forEach(function (id, i, alle) {
+    $(id).addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '');
+      $('fout-leeftijd').textContent = '';
+      if (i < 2 && this.value.length === 2) $(alle[i + 1]).focus();
+    });
+  });
+  $('leeftijd').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = +$('dag').value, m = +$('maand').value, j = +$('jaar').value;
+    var g = new Date(j, m - 1, d), nu = new Date();
+    var echt = j >= 1900 && g.getFullYear() === j && g.getMonth() === m - 1 && g.getDate() === d && g <= nu;
+    if (!echt) { $('fout-leeftijd').textContent = 'Vul een geldige geboortedatum in, zoals 05 11 1998.'; return; }
+    if (g > new Date(nu.getFullYear() - 18, nu.getMonth(), nu.getDate())) {
+      $('fout-leeftijd').textContent = 'Deze pagina is alleen voor mensen van 18 jaar en ouder.'; return;
+    }
+    try { sessionStorage.setItem(SLEUTEL, 'true'); } catch (e2) {}
+    open(true);
+  });
+
+  $('naam').addEventListener('input', function () {
+    var n = this.value.trim();
+    $('lijstnaam').textContent = n || 'jouw naam';
+    $('lijstnaam').classList.toggle('in', !!n);
+  });
+  function fout(id, tekst) {
+    $('fout-' + id).textContent = tekst;
+    if (tekst) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
+    return !!tekst;
+  }
+  ['naam', 'email', 'toestemming'].forEach(function (id) { $(id).addEventListener('input', function () { fout(id, ''); }); });
+
+  $('aanmelden').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = this, knop = form.querySelector('button');
+    var naam = $('naam').value.trim(), email = $('email').value.trim();
+    var mis = [
+      fout('naam', naam ? '' : 'Vul je naam in.') && 'naam',
+      fout('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Vul een geldig e-mailadres in, zoals jouw@email.nl.') && 'email',
+      fout('toestemming', $('toestemming').checked ? '' : 'Zet een vinkje, anders mag ik je niet mailen.') && 'toestemming'
+    ].filter(Boolean);
+    $('fout-versturen').textContent = '';
+    if (mis.length) { $(mis[0]).focus(); return; }
+    knop.disabled = true;
+    knop.textContent = 'Even geduld';
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      $('dank-naam').textContent = naam;
+      $('dank-email').textContent = email;
+      $('inschrijven').hidden = true;
+      $('uitleg').hidden = true;
+      $('gelukt').hidden = false;
+      $('gelukt').querySelector('h1').focus();
+    }).catch(function () {
+      knop.disabled = false;
+      knop.textContent = 'Zet mij op de lijst';
+      $('fout-versturen').textContent = 'Je aanmelding is niet verstuurd. Controleer je internet en probeer het opnieuw.';
+    });
+  });
+})();
+</script>
+</body>
+</html>
