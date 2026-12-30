@@ -7,6 +7,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Battonaasje — Gecureerde Fijne Wijnen</title>
+<script>
+  // Zonder toegangscode ga je naar de wachtlijst. Het codescherm zelf staat op battonaasje.nl/#code
+  (function () {
+    var binnen = false;
+    try { binnen = sessionStorage.getItem('battonaasje_private_verified') === 'true'; } catch (e) {}
+    if (!binnen && location.hash !== '#code') location.replace('/wachtlijst/');
+  })();
+</script>
 <meta name="description" content="Battonaasje — gecureerde fijne wijnen vanuit Friesland. Handpicked flessen met karakter, op aanvraag beschikbaar.">
 <meta property="og:title" content="Battonaasje — Gecureerde Fijne Wijnen">
 <meta property="og:description" content="Handpicked fijne wijnen vanuit Friesland. Gevonden. Gecureerd. Gedeeld.">
