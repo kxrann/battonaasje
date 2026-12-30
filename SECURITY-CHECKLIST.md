@@ -93,15 +93,10 @@ Niet noodzakelijk maar extra laag.
 
 ---
 
-## 📧 Stap 7 — Email-route voor security.txt
+## 📧 Stap 7 — Email (geregeld, december 2026)
 
-We hebben `/.well-known/security.txt` met `mailto:security@battonaasje.nl`.
-Zorg dat dit adres werkt:
-
-1. Optie A: Email forwarder via je domeinregistrar
-2. Optie B: Cloudflare Email Routing (gratis):
-   - **Email** → **Email Routing**
-   - Voeg adres toe: `security@battonaasje.nl` → forward naar je persoonlijke email
+`/.well-known/security.txt` verwijst naar `info@battonaasje.nl`. Dat adres
+loopt via Zoho Mail; MX, SPF, DKIM en DMARC staan in Cloudflare DNS.
 
 ---
 
