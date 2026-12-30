@@ -95,7 +95,7 @@ Niet noodzakelijk maar extra laag.
 
 ## 📧 Stap 7 — Email (geregeld, december 2026)
 
-`/.well-known/security.txt` verwijst naar `info@battonaasje.nl`. Dat adres
+`/.well-known/security.txt` verwijst naar `kyran@battonaasje.nl`. Dat adres
 loopt via Zoho Mail; MX, SPF, DKIM en DMARC staan in Cloudflare DNS.
 
 ---
