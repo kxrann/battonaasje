@@ -61,6 +61,8 @@ const SECURITY_HEADERS = {
   'Referrer-Policy':             'strict-origin-when-cross-origin',
   'Permissions-Policy':          'camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()',
   'X-Permitted-Cross-Domain-Policies': 'none',
+  // The admin viewer needs no scripts at all
+  'Content-Security-Policy':     "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
 };
 function withSecurityHeaders(response) {
   const headers = new Headers(response.headers);
@@ -76,7 +78,12 @@ function json(data, status, origin) {
 }
 
 function isValidEmail(s) {
-  return typeof s === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) && s.length <= 200;
+  return typeof s === 'string' && /^[^\s@<>"'`&]+@[^\s@<>"'`&]+\.[^\s@<>"'`&]+$/.test(s) && s.length <= 200;
+}
+
+// Escape customer-supplied text before it goes into the admin HTML
+function esc(v) {
+  return String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 }
 
 // ─── Order storage ────────────────────────────────────────────────────────────
@@ -126,11 +133,11 @@ async function handleOrdersView(request, env) {
     return `<tr>
       <td>${date}</td>
       <td>${status}</td>
-      <td>${o.email || '-'}</td>
-      <td>${o.slug || '-'}</td>
-      <td style="text-align:right">${o.qty || 1}</td>
+      <td>${esc(o.email || '-')}</td>
+      <td>${esc(o.slug || '-')}</td>
+      <td style="text-align:right">${esc(o.qty || 1)}</td>
       <td style="text-align:right">€${(o.total || 0).toFixed(2)}</td>
-      <td style="font-size:11px;color:#666">${o.id}</td>
+      <td style="font-size:11px;color:#666">${esc(o.id)}</td>
     </tr>`;
   }).join('\n');
 

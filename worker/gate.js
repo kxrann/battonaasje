@@ -24,11 +24,14 @@ const ALLOWED_ORIGINS = [
 const verifyAttempts = new Map();
 const trackAttempts  = new Map();
 const readAttempts   = new Map();
+const adminFailures  = new Map();
 const VERIFY_WINDOW_MS    = 60_000;
 const VERIFY_MAX_ATTEMPTS = 10;
 const TRACK_WINDOW_MS     = 60_000;
 const TRACK_MAX_ATTEMPTS  = 60;   // 1 per second average — generous
 const READ_WINDOW_MS      = 60_000;
+const ADMIN_WINDOW_MS     = 15 * 60_000;
+const ADMIN_MAX_FAILURES  = 10;   // wrong LOG_SECRET guesses per IP
 const READ_MAX_ATTEMPTS   = 120;  // 2 per second — protects R2 from spam
 
 function isRateLimited(store, ip, max, windowMs) {
@@ -66,7 +69,7 @@ const SECURITY_HEADERS = {
   'X-Permitted-Cross-Domain-Policies': 'none',
   'Cross-Origin-Resource-Policy': 'cross-origin',
   // CSP on Worker JSON/HTML responses — defense in depth, esp. for /logs etc.
-  'Content-Security-Policy':     "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.r2.dev; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self';",
+  'Content-Security-Policy':     "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.r2.dev; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self';",
 };
 
 // ─── KV: access log ──────────────────────────────────────────────────────────
@@ -998,11 +1001,13 @@ function withSecurityHeaders(response) {
 }
 
 // ─── Scheduled handler: weekly KV backup to R2 ──────────────────────────────
+// Needs an R2 binding BACKUPS to a separate bucket WITHOUT public access.
 // Configure cron trigger in Cloudflare dashboard:
 //   Worker → Triggers → Cron Triggers → "0 3 * * 1"  (3:00 UTC every Monday)
 async function runBackup(env) {
-  if (!env.ACCESS_LOG || !env.PHOTOS) {
-    console.log('Backup skipped — KV or R2 binding missing');
+  // PHOTOS is publicly readable, so backups must never go there.
+  if (!env.ACCESS_LOG || !env.BACKUPS) {
+    console.log('Backup skipped — KV or private BACKUPS binding missing');
     return;
   }
   console.log('Starting KV backup to R2…');
@@ -1014,7 +1019,8 @@ async function runBackup(env) {
     const opts = { limit: 1000 };
     if (cursor) opts.cursor = cursor;
     const listed = await env.ACCESS_LOG.list(opts);
-    allKeys = allKeys.concat(listed.keys);
+    // Access logs hold IP addresses and must disappear after 30 days: never back them up
+    allKeys = allKeys.concat(listed.keys.filter(({ name }) => !name.startsWith('log:')));
     cursor = listed.list_complete ? null : listed.cursor;
   } while (cursor);
 
@@ -1031,11 +1037,11 @@ async function runBackup(env) {
   const now  = new Date().toISOString().slice(0, 10);
   const body = JSON.stringify({ exported_at: new Date().toISOString(), count: allKeys.length, data });
   const key  = `backups/access-log-${now}.json`;
-  await env.PHOTOS.put(key, body, {
+  await env.BACKUPS.put(key, body, {
     httpMetadata: { contentType: 'application/json', cacheControl: 'private, no-store' },
   });
 
-  console.log(`Backup complete: ${allKeys.length} keys → r2://battonaasje-photos/${key}`);
+  console.log(`Backup complete: ${allKeys.length} keys → BACKUPS/${key}`);
 }
 
 // ─── Main handler ─────────────────────────────────────────────────────────────
@@ -1056,6 +1062,19 @@ async function handleRequest(request, env) {
     // Preflight
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: corsHeaders(origin) });
+    }
+
+    // Wrong admin password: count per IP and block after too many failures
+    if (url.searchParams.has('secret')) {
+      const adminIp = request.headers.get('CF-Connecting-IP') || 'unknown';
+      const entry   = adminFailures.get(adminIp);
+      if (entry && Date.now() <= entry.resetAt && entry.count >= ADMIN_MAX_FAILURES) {
+        return new Response('Too many attempts', { status: 429 });
+      }
+      if (!env.LOG_SECRET || url.searchParams.get('secret') !== env.LOG_SECRET) {
+        isRateLimited(adminFailures, adminIp, ADMIN_MAX_FAILURES, ADMIN_WINDOW_MS);
+        return new Response('Unauthorized', { status: 401 });
+      }
     }
 
     // HTML viewers
