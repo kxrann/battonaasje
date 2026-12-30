@@ -1,7 +1,7 @@
 # Security policy
 
 Battonaasje takes security seriously. If you discover a vulnerability,
-please report it responsibly by emailing **security@battonaasje.nl**.
+please report it responsibly by emailing **info@battonaasje.nl**.
 
 We will acknowledge receipt within 48 hours and aim to resolve verified
 issues within 14 days.
