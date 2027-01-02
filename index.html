@@ -153,838 +153,12 @@
     text-rendering: optimizeSpeed;
   }
 
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 56px;
-    background: rgba(242,237,228,0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(200,192,176,0.5);
-  }
-
-  .nav-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: 20px;
-    letter-spacing: 12px;
-    color: var(--ink);
-    text-decoration: none;
-    font-kerning: none;
-    font-variant-ligatures: none;
-    font-feature-settings: "kern" 0;
-    text-rendering: optimizeSpeed;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 32px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    font-family: 'Courier Prime', monospace;
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--faded);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--ink); }
-  .nav-links a:focus-visible { color: var(--ink); }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh; min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 140px 56px 100px;
-    max-width: 1400px;
-    margin: 0 auto;
-    width: 100%;
-    position: relative;
-    border-bottom: 1px solid var(--ghost);
-  }
-
-  .hero-tag {
-    font-size: 10px;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    color: var(--faded);
-    margin-bottom: 24px;
-    position: relative;
-    z-index: 1;
-  }
-
-  .hero-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: clamp(58px, 11vw, 108px);
-    line-height: 1;
-    letter-spacing: 14px;
-    color: var(--ink);
-    margin-bottom: 32px;
-    position: relative;    font-variant-ligatures: none;
-    text-rendering: optimizeSpeed;
-  }
-
-  .hero-title::after {
-    content: '';
-    display: block;
-    width: 80px;
-    height: 2px;
-    background: var(--ink);
-    margin-top: 24px;
-  }
-
-  .hero-bio {
-    font-size: 14px;
-    letter-spacing: 3px;
-    color: var(--faded);
-    font-style: italic;
-    margin-bottom: 48px;
-    line-height: 2;
-  }
-
-  .hero-bio span {
-    color: var(--ink);
-    font-style: normal;
-  }
-
-  .hero-cta {
-    display: inline-block;
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--ink);
-    border: 1px solid var(--ink);
-    padding: 14px 32px;
-    text-decoration: none;
-    transition: background 0.1s, color 0.1s, border-color 0.1s;
-  }
-
-  .hero-cta:hover {
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  .hero-scroll {
-    position: absolute;
-    bottom: 40px;
-    right: 48px;
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--ghost);
-    writing-mode: vertical-rl;
-  }
-
-  /* SECTIONS */
-  section {
-    padding: 112px 56px;
-    border-bottom: 1px solid var(--ghost);
-    max-width: 1400px;
-    margin: 0 auto;
-    width: 100%;
-    position: relative;
-    z-index: 1;
-  }
-
-  section + section { border-top: none; }
-
-  .section-header {
-    display: flex;
-    align-items: baseline;
-    gap: 20px;
-    margin-bottom: 72px;
-  }
-
-  .section-num {
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: var(--ghost);
-  }
-
-  .section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: 36px;
-    letter-spacing: 8px;
-    color: var(--ink);  }
-
-  .section-line {
-    flex: 1;
-    height: 1px;
-    background: var(--ghost);
-  }
-
-  /* BOTTLES GRID */
-  .bottles-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 24px;
-  }
-
-  .bottle-card {
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-    background: var(--paper);
-  }
-
-  .bottle-card:hover .bottle-img { transform: scale(1.03); }
-  .bottle-card:hover .bottle-overlay { opacity: 1; }
-
-  .bottle-img {
-    width: 100%;
-    height: 380px;
-    object-fit: contain;
-    display: block;
-    padding: 32px 24px 16px;
-    box-sizing: border-box;
-    transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
-  }
-
-  .bottle-img-placeholder {
-    width: 100%;
-    height: 380px;
-    background: linear-gradient(160deg, #d4cfc6 0%, #c0bab0 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    transition: transform 0.5s ease;
-  }
-
-  .bottle-card:hover .bottle-img-placeholder { transform: scale(1.02); }
-
-  .bottle-silhouette {
-    width: 40px;
-    height: 100px;
-    background: var(--ink);
-    border-radius: 4px 4px 0 0;
-    opacity: 0.25;
-    position: relative;
-  }
-
-  .bottle-silhouette::before {
-    content: '';
-    position: absolute;
-    top: -24px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 12px;
-    height: 28px;
-    background: var(--ink);
-    opacity: 1;
-    border-radius: 2px 2px 0 0;
-  }
-
-  .bottle-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(26,23,20,0.97) 0%, rgba(26,23,20,0.85) 60%, rgba(26,23,20,0.4) 100%);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 32px;
-    opacity: 0;
-    transition: opacity 0.4s cubic-bezier(0.22,1,0.36,1);
-  }
-
-  .bottle-region {
-    font-size: 9px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--ghost);
-    margin-bottom: 6px;
-  }
-
-  .bottle-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: 22px;
-    color: var(--paper);
-    letter-spacing: 3px;
-    margin-bottom: 4px;
-  }
-
-  .bottle-producer {
-    font-size: 11px;
-    color: var(--faded);
-    letter-spacing: 2px;
-    margin-bottom: 16px;
-    font-style: italic;
-  }
-
-  .bottle-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid rgba(200,192,176,0.2);
-    padding-top: 16px;
-  }
-
-  .bottle-vintage {
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: var(--ghost);
-  }
-
-  .bottle-price {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: 20px;
-    color: var(--paper);
-    letter-spacing: 2px;
-  }
-
-  .bottle-wa {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 20px;
-    padding: 12px 20px;
-    background: transparent;
-    border: 1px solid rgba(242,237,228,0.4);
-    color: var(--paper);
-    font-family: 'Courier Prime', monospace;
-    font-size: 9px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: background 0.2s, border-color 0.2s;
-    align-self: flex-start;
-  }
-  .bottle-wa:hover { background: rgba(242,237,228,0.1); border-color: rgba(242,237,228,0.7); }
-
-  .bottle-label {
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    font-size: 8px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--faded);
-    background: transparent;
-  }
-
-  /* Bottom info strip for non-hovered state */
-  .bottle-strip {
-    padding: 18px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid var(--ghost);
-    background: var(--paper);
-  }
-
-  .bottle-strip-name {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: var(--accent);
-  }
-
-  .bottle-strip-vintage {
-    font-size: 10px;
-    letter-spacing: 3px;
-    color: var(--ghost);
-  }
-
-  .coming-soon-card {
-    background: transparent;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 440px;
-    border: 1px solid var(--ghost);
-    gap: 16px;
-  }
-
-  .coming-soon-card span {
-    font-size: 9px;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    color: var(--ghost);
-  }
-
-  /* REGIONS */
-  #regions { padding-top: 64px; }
-  #regions .section-header { margin-bottom: 40px; }
-  #contact, #about, #blog { padding-top: 72px; padding-bottom: 72px; }
-  #contact .section-header, #about .section-header, #blog .section-header { margin-bottom: 48px; }
-  .regions-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    max-width: 1320px;
-    margin: 0 auto;
-  }
-  .region-card {
-    position: relative;
-    display: block;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    background: var(--accent);
-    text-decoration: none;
-    color: var(--paper);
-    isolation: isolate;
-  }
-  .region-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 1.4s cubic-bezier(0.22,1,0.36,1), filter 0.5s ease;
-    z-index: 0;
-  }
-  .region-card:hover .region-img,
-  .region-card:focus-visible .region-img {
-    transform: scale(1.06);
-    filter: brightness(0.78);
-  }
-  .region-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(26,23,20,0.78) 0%, rgba(26,23,20,0.25) 55%, rgba(26,23,20,0) 100%);
-    z-index: 1;
-  }
-  .region-overlay {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 40px 44px;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-  .region-country {
-    font-family: 'Courier Prime', monospace;
-    font-size: 9px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: rgba(242,237,228,0.65);
-  }
-  .region-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: 42px;
-    letter-spacing: 3px;
-    color: var(--paper);
-    line-height: 1.1;
-    margin: 2px 0 18px;
-  }
-  .region-cta {
-    font-family: 'Courier Prime', monospace;
-    font-size: 10px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--paper);
-    background: transparent;
-    border: 1px solid rgba(242,237,228,0.5);
-    padding: 11px 20px;
-    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
-  }
-  .region-card:hover .region-cta,
-  .region-card:focus-visible .region-cta {
-    background: var(--paper);
-    color: var(--ink);
-    border-color: var(--paper);
-  }
-
-  @media (max-width: 768px) {
-    .regions-grid { grid-template-columns: 1fr; gap: 10px; }
-    .region-overlay { padding: 28px 26px; }
-    .region-title { font-size: 32px; letter-spacing: 2px; }
-  }
-
-  .coming-soon-card p {
-    font-size: 11px;
-    color: var(--ghost);
-    font-style: italic;
-    letter-spacing: 1px;
-  }
-
-  /* CONTACT */
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 96px;
-    align-items: start;
-  }
-
-  .contact-text {
-    font-size: 13px;
-    line-height: 2;
-    color: var(--faded);
-    font-style: italic;
-    margin-bottom: 40px;
-  }
-
-  .contact-links {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .contact-link {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    text-decoration: none;
-    color: var(--ink);
-    border-bottom: 1px solid var(--ghost);
-    padding-bottom: 16px;
-    transition: gap 0.2s;
-  }
-
-  .contact-link:hover { gap: 24px; }
-
-  .contact-link-label {
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--faded);
-    width: 80px;
-    flex-shrink: 0;
-  }
-
-  .contact-link-val {
-    font-size: 13px;
-    letter-spacing: 1px;
-    color: var(--ink);
-  }
-
-  .email-form {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .form-label {
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--faded);
-    margin-bottom: 4px;
-    display: block;
-  }
-
-  .form-input {
-    width: 100%;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid var(--ghost);
-    padding: 12px 0;
-    font-family: 'Courier Prime', monospace;
-    font-size: 14px;
-    color: var(--ink);
-    outline: none;
-    transition: border-color 0.2s;
-  }
-
-  .form-input::placeholder { color: var(--ghost); }
-  .form-input:focus { border-color: var(--ink); }
-
-  .form-submit {
-    margin-top: 8px;
-    background: var(--ink);
-    color: var(--paper);
-    border: none;
-    padding: 16px 32px;
-    font-family: 'Courier Prime', monospace;
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    cursor: pointer;
-    align-self: flex-start;
-    transition: opacity 0.2s;
-  }
-
-  .form-submit:hover { opacity: 0.8; }
-
-  /* ABOUT */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: 96px;
-    align-items: center;
-  }
-
-  .about-image-frame {
-    position: relative;
-  }
-
-  .about-image-placeholder {
-    width: 100%;
-    aspect-ratio: 3/4;
-    background: var(--aged);
-    border: 1px solid var(--faded);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .about-image-placeholder span {
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--faded);
-  }
-
-  .about-frame-corner {
-    position: absolute;
-    width: 24px;
-    height: 24px;
-  }
-
-  .about-frame-corner.tl { top: -8px; left: -8px; border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); }
-  .about-frame-corner.br { bottom: -8px; right: -8px; border-bottom: 2px solid var(--ink); border-right: 2px solid var(--ink); }
-
-  .about-content {}
-
-  .about-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: 32px;
-    letter-spacing: 8px;
-    margin-bottom: 8px;  }
-
-  .about-role {
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--faded);
-    margin-bottom: 32px;
-  }
-
-  .about-body {
-    font-size: 14px;
-    line-height: 2.1;
-    color: var(--accent);
-    margin-bottom: 48px;
-    max-width: 520px;
-  }
-
-  .about-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-
-  .about-stat {
-    border-top: 1px solid var(--ghost);
-    padding-top: 16px;
-  }
-
-  .about-stat-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: 32px;
-    color: var(--ink);
-    letter-spacing: 2px;
-  }
-
-  .about-stat-label {
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--faded);
-    margin-top: 4px;
-  }
-
-  /* BLOG */
-  .blog-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 48px;
-  }
-
-  .blog-card {
-    border-top: 1px solid var(--ghost);
-    padding-top: 24px;
-  }
-
-  .blog-date {
-    font-size: 10px;
-    letter-spacing: 3px;
-    color: var(--ghost);
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-
-  .blog-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 400;
-    font-size: 22px;
-    letter-spacing: 1px;
-    color: var(--ink);
-    margin-bottom: 12px;
-    line-height: 1.3;
-  }
-
-  .blog-excerpt {
-    font-size: 13px;
-    line-height: 1.8;
-    color: var(--faded);
-    font-style: italic;
-    margin-bottom: 20px;
-  }
-
-  .blog-read {
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--ink);
-    text-decoration: none;
-    border-bottom: 1px solid var(--ink);
-    padding-bottom: 2px;
-  }
-
-  .blog-coming {
-    grid-column: 1/-1;
-    text-align: center;
-    padding: 80px 0;
-    font-size: 9px;
-    letter-spacing: 6px;
-    text-transform: uppercase;
-    color: var(--ghost);
-    font-style: normal;
-  }
-
-  /* FOOTER */
-  footer {
-    padding: 48px 56px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1400px;
-    margin: 0 auto;
-    width: 100%;
-  }
-
-  .footer-wrap {
-    border-top: 1px solid var(--ghost);
-    position: relative;
-    z-index: 1;
-  }
-
-  .footer-legal {
-    border-top: 1px solid var(--aged);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    padding: 16px 56px 28px;
-    flex-wrap: wrap;
-  }
-  .footer-legal a {
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--ghost);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .footer-legal a:hover { color: var(--faded); }
-  .footer-legal-sep { color: var(--aged); font-size: 9px; }
-
-  .footer-nix {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 16px 24px 32px;
-  }
-
-  .nix18-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Courier Prime', monospace;
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--faded);
-    text-decoration: none;
-    border: 1px solid var(--aged);
-    padding: 10px 20px;
-    transition: color 0.2s, border-color 0.2s;
-  }
-
-  .nix18-btn:hover {
-    color: var(--ink);
-    border-color: var(--ghost);
-  }
-
-  .nix18-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--ink);
-    color: var(--paper);
-    font-size: 9px;
-    letter-spacing: 0;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-
-  .footer-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: 18px;
-    letter-spacing: 12px;
-    color: var(--ink);
-    font-kerning: none;
-    font-variant-ligatures: none;
-    font-feature-settings: "kern" 0;
-    text-rendering: optimizeSpeed;
-  }
-
-  .footer-meta {
-    font-size: 10px;
-    letter-spacing: 3px;
-    color: var(--ghost);
-    text-transform: uppercase;
-  }
-
-  .footer-ig {
-    font-size: 10px;
-    letter-spacing: 3px;
-    color: var(--faded);
-    text-transform: uppercase;
-    text-decoration: none;
-    border-bottom: 1px solid var(--ghost);
-    padding-bottom: 2px;
-  }
-
   /* ANIMATIONS */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(24px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .hero-tag { animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) 0.1s both; }
   .hero-title { animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.2s both; }
   .hero-bio { animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.38s both; }
   .hero-cta { animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.52s both; }
@@ -1001,40 +175,6 @@
     transform: translateY(0);
   }
 
-  /* Nav shrink on scroll */
-  nav.scrolled {
-    padding-top: 12px;
-    padding-bottom: 12px;
-    transition: padding 0.3s ease;
-  }
-  nav { transition: padding 0.3s ease; }
-
-  /* Bottle card lift */
-  .bottle-card {
-    transition: box-shadow 0.3s ease, transform 0.3s ease;
-  }
-  .bottle-card:hover {
-    box-shadow: 0 12px 40px rgba(26,23,20,0.18);
-    transform: translateY(-3px);
-  }
-
-  /* Smooth underline on links */
-  .blog-read, .footer-ig {
-    background-image: linear-gradient(var(--ink), var(--ink));
-    background-size: 0% 1px;
-    background-repeat: no-repeat;
-    background-position: left bottom;
-    border-bottom: none;
-    padding-bottom: 2px;
-    transition: background-size 0.3s ease, color 0.2s;
-  }
-  .blog-read:hover, .footer-ig:hover {
-    background-size: 100% 1px;
-  }
-  .footer-ig {
-    background-image: linear-gradient(var(--faded), var(--faded));
-  }
-
   /* Age gate fade out */
   #age-gate {
     transition: opacity 0.5s ease;
@@ -1042,349 +182,6 @@
   #age-gate.hiding {
     opacity: 0;
     pointer-events: none;
-  }
-
-  /* MODAL */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(26,23,20,0.7);
-    z-index: 2000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.35s ease;
-  }
-  .modal-backdrop.open {
-    opacity: 1;
-    pointer-events: all;
-  }
-  .modal {
-    background: var(--paper);
-    max-width: 960px;
-    width: 100%;
-    max-height: 90vh;
-    overflow-y: auto;
-    position: relative;
-    transform: translateY(32px);
-    transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
-    box-shadow: 0 32px 80px rgba(26,23,20,0.3);
-  }
-  .modal-backdrop.open .modal {
-    transform: translateY(0);
-  }
-  .modal-close {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    background: none;
-    border: none;
-    font-family: 'Courier Prime', monospace;
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--faded);
-    cursor: pointer;
-    z-index: 10;
-    transition: color 0.2s;
-  }
-  .modal-close:hover { color: var(--ink); }
-  .modal-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .modal-gallery {
-    background: var(--aged);
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .modal-img-main {
-    width: 100%;
-    aspect-ratio: 3/4;
-    object-fit: cover;
-    display: block;
-  }
-  .modal-img-placeholder-main {
-    width: 100%;
-    aspect-ratio: 3/4;
-    background: var(--ghost);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 9px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--faded);
-  }
-  .modal-thumbs {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 2px;
-  }
-  .modal-thumb-placeholder {
-    aspect-ratio: 1;
-    background: var(--ghost);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 8px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--faded);
-    opacity: 0.6;
-  }
-  .modal-info {
-    padding: 48px 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-  }
-  .modal-region {
-    font-size: 9px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--faded);
-  }
-  .modal-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: 28px;
-    letter-spacing: 4px;
-    color: var(--ink);
-    line-height: 1.2;  }
-  .modal-producer {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: var(--faded);
-    font-style: italic;
-    margin-top: 4px;
-  }
-  .modal-divider {
-    height: 1px;
-    background: var(--ghost);
-  }
-  .modal-section-label {
-    font-size: 9px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--ghost);
-    margin-bottom: 10px;
-  }
-  .modal-text {
-    font-size: 13px;
-    line-height: 1.9;
-    color: var(--accent);
-  }
-  .modal-pairings {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .modal-pairing-tag {
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--faded);
-    border: 1px solid var(--ghost);
-    padding: 5px 10px;
-  }
-
-  /* TERROIR MAP */
-  .terroir {
-    display: grid;
-    grid-template-columns: 120px 1fr;
-    gap: 24px;
-    padding: 24px;
-    background: var(--aged);
-    border: 1px solid var(--ghost);
-    align-items: start;
-  }
-  .terroir-svg {
-    width: 100%;
-    height: auto;
-    display: block;
-    overflow: visible;
-  }
-  .terroir-country {
-    fill: var(--paper);
-    stroke: var(--faded);
-    stroke-width: 0.7;
-    stroke-linejoin: round;
-  }
-  .terroir-region-glow {
-    fill: var(--ink);
-    opacity: 0.12;
-  }
-  .terroir-region {
-    fill: var(--ink);
-  }
-  .terroir-pin-line {
-    stroke: var(--ink);
-    stroke-width: 0.6;
-    stroke-dasharray: 1.8 1.8;
-    fill: none;
-  }
-  .terroir-pin-dot {
-    fill: var(--ink);
-  }
-  .terroir-data {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-  .terroir-breadcrumb {
-    font-size: 9px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--faded);
-  }
-  .terroir-rows {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-  .terroir-row {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-  }
-  .terroir-icon {
-    width: 22px;
-    height: 22px;
-    flex: 0 0 22px;
-    display: grid;
-    place-items: center;
-    color: var(--ink);
-  }
-  .terroir-icon svg { width: 100%; height: 100%; display: block; }
-  .terroir-label {
-    font-size: 8px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--ghost);
-    margin-bottom: 4px;
-  }
-  .terroir-value {
-    font-size: 12px;
-    line-height: 1.4;
-    color: var(--accent);
-    font-family: 'Courier Prime', monospace;
-  }
-  .terroir-climate { margin-top: 4px; }
-  .terroir-slider {
-    position: relative;
-    height: 14px;
-    margin: 12px 0 10px;
-  }
-  .terroir-track {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: var(--ghost);
-    transform: translateY(-50%);
-  }
-  .terroir-slider::before,
-  .terroir-slider::after {
-    content: '';
-    position: absolute;
-    top: 3px;
-    width: 1px;
-    height: 8px;
-    background: var(--ghost);
-  }
-  .terroir-slider::before { left: 0; }
-  .terroir-slider::after { right: 0; }
-  .terroir-tick {
-    position: absolute;
-    top: 4px;
-    width: 1px;
-    height: 6px;
-    background: var(--ghost);
-  }
-  .terroir-marker {
-    position: absolute;
-    top: 50%;
-    width: 9px;
-    height: 9px;
-    background: var(--ink);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-  }
-  .terroir-scale {
-    display: flex;
-    justify-content: space-between;
-    font-size: 8px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--faded);
-  }
-  .terroir-scale span.active { color: var(--ink); }
-  .terroir-types {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    margin-top: 14px;
-    font-size: 8px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--faded);
-  }
-  .terroir-types span { display: inline-flex; align-items: center; gap: 7px; }
-  .terroir-types span::before {
-    content: '';
-    width: 7px;
-    height: 7px;
-    border: 1px solid var(--ghost);
-    border-radius: 50%;
-    box-sizing: border-box;
-  }
-  .terroir-types span.active { color: var(--ink); }
-  .terroir-types span.active::before { background: var(--ink); border-color: var(--ink); }
-
-  @media (max-width: 780px) {
-    .terroir { grid-template-columns: 90px 1fr; gap: 16px; padding: 18px; }
-    .terroir-rows { grid-template-columns: 1fr; gap: 12px; }
-    .terroir-types { gap: 12px; }
-  }
-  .modal-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-top: 1px solid var(--ghost);
-    padding-top: 24px;
-  }
-  .modal-price {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: 22px;
-    letter-spacing: 2px;
-    color: var(--ink);
-  }
-  .modal-wa {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 24px;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: 'Courier Prime', monospace;
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: opacity 0.2s;
-  }
-  .modal-wa:hover { opacity: 0.8; }
-  @media (max-width: 768px) {
-    .modal-layout { grid-template-columns: 1fr; }
-    .modal-info { padding: 32px 24px; gap: 24px; }
-    .modal-title { font-size: 22px; }
   }
 
   @media (max-width: 768px) {
@@ -1395,134 +192,6 @@
     .private-gate-sub { font-size: 13px; }
     .private-gate-input { font-size: 18px; padding: 12px 8px; }
     .private-gate-btn { font-size: 12px; padding: 15px; }
-  }
-
-  /* HAMBURGER */
-  .nav-hamburger {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    cursor: pointer;
-    background: none;
-    border: none;
-    padding: 4px;
-  }
-  .nav-hamburger span {
-    display: block;
-    width: 22px;
-    height: 1px;
-    background: var(--ink);
-    transition: transform 0.25s ease, opacity 0.25s ease;
-  }
-  .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
-  .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-
-  .mobile-menu {
-    display: none;
-    position: fixed;
-    top: 57px;
-    left: 0;
-    right: 0;
-    background: var(--paper);
-    border-bottom: 1px solid var(--ghost);
-    z-index: 99;
-    padding: 0;
-    overflow: hidden;
-    max-height: 0;
-    transition: max-height 0.3s ease, padding 0.3s ease;
-  }
-  .mobile-menu.open {
-    max-height: 300px;
-    padding: 8px 0 16px;
-  }
-  .mobile-menu a {
-    display: block;
-    padding: 14px 24px;
-    font-family: 'Courier Prime', monospace;
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--faded);
-    text-decoration: none;
-    border-bottom: 1px solid var(--aged);
-  }
-  .mobile-menu a:last-child { border-bottom: none; }
-  .mobile-menu a:hover { color: var(--ink); }
-
-  .bottle-wa-mobile {
-    display: none;
-  }
-
-  /* MOBILE */
-  @media (max-width: 1100px) {
-    .about-grid { gap: 56px; }
-    .contact-grid { gap: 56px; }
-  }
-
-  @media (max-width: 900px) {
-    section { padding: 88px 40px; }
-    .region-title { font-size: 32px; letter-spacing: 2px; }
-    .region-overlay { padding: 28px 28px; }
-    .region-cta { font-size: 9px; padding: 9px 16px; }
-    .blog-grid { gap: 32px; }
-    #contact, #about, #blog { padding-top: 56px; padding-bottom: 56px; }
-  }
-
-  @media (max-width: 768px) {
-    .bottle-wa-mobile {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 14px;
-      background: var(--ink);
-      color: var(--paper);
-      font-family: 'Courier Prime', monospace;
-      font-size: 10px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      text-decoration: none;
-      width: 100%;
-    }
-
-    .section-num { display: none; }
-    nav { padding: 16px 24px; }
-    .nav-links { display: none; }
-    .nav-hamburger { display: flex; }
-    .mobile-menu { display: block; }
-
-    .hero { padding: 110px 24px 72px; align-items: center; text-align: center; }
-    .hero-tag { font-size: 9px; letter-spacing: 4px; }
-    .hero-title {
-      font-size: clamp(42px, 12vw, 64px);
-      letter-spacing: 5px;
-      margin-bottom: 24px;
-    }
-    .hero-title::after { width: 40px; margin-top: 20px; margin-left: auto; margin-right: auto; }
-    .hero-bio { font-size: 13px; letter-spacing: 2px; margin-bottom: 36px; }
-    .hero-scroll { display: none; }
-
-    section { padding: 72px 24px; }
-    .section-header { margin-bottom: 48px; justify-content: center; }
-    .section-num { display: none; }
-    .section-line { display: none; }
-    .section-title { text-align: center; width: 100%; }
-    .section-title { font-size: 28px; letter-spacing: 4px; }
-    .bottles-grid { gap: 16px; justify-items: center; }
-    .contact-grid { grid-template-columns: 1fr; gap: 56px; text-align: center; }
-    .contact-links { align-items: center; }
-    .about-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
-    .about-image-frame { margin: 0 auto; }
-    .about-stats { justify-content: center; }
-    .about-body { max-width: 100%; font-size: 13px; }
-    .about-name { font-size: 26px; letter-spacing: 4px; }
-    footer { flex-direction: column; gap: 16px; text-align: center; padding: 40px 24px; }
-    .footer-nix { padding: 12px 24px 28px; }
-
-    /* Age gate */
-    .age-gate-logo { font-size: 26px; letter-spacing: 6px; }
-    .age-gate-sub { font-size: 12px; }
   }
 
   .cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: var(--ink); border-top: 1px solid rgba(58,53,40,0.8); padding: 18px 56px; display: none; align-items: center; justify-content: space-between; gap: 24px; font-size: 12px; letter-spacing: 1px; line-height: 1.6; }
@@ -1562,23 +231,6 @@
   @media (max-width: 768px) {
     input[type=text], input[type=email], input[type=password], input[type=number],
     input[type=tel], textarea, select { font-size: 16px !important; }
-  }
-
-  /* ═══ Homepage polish ═══ */
-  .region-title, .bottle-name, .blog-title { overflow-wrap: anywhere; }
-  /* Larger modal-close hit area */
-  .modal-close { min-width: 44px; min-height: 44px; padding: 8px 12px; }
-  footer { flex-wrap: wrap; gap: 16px; }
-
-  /* Lege foto-slot placeholders innemen minder ruimte op mobiel */
-  @media (max-width: 768px) {
-    .photo-slot:not(.has-photo) { min-height: 130px !important; }
-  }
-
-  /* Newsletter submit button gecentreerd op mobiel */
-  @media (max-width: 768px) {
-    .email-form { align-items: center; }
-    .form-submit { align-self: center; }
   }
 
   /* ═══ DESIGN POLISH (phase 1) ═══ */
@@ -1676,6 +328,7 @@
     white-space: nowrap !important; border: 0 !important;
   }
 </style>
+<link rel="stylesheet" href="/stijl.css">
 <meta http-equiv="Cross-Origin-Opener-Policy" content="same-origin">
 <meta http-equiv="X-DNS-Prefetch-Control" content="off">
 <meta name="format-detection" content="telephone=no">
@@ -1722,256 +375,109 @@
 </div>
 
 <main id="main" inert>
-<a class="skip-link" href="#main">Naar hoofdinhoud</a>
-
-<!-- SITE PARTICLES -->
+<a class="skip-link" href="#inhoud">Naar hoofdinhoud</a>
 
 <!-- NAV -->
-<nav>
-  <a href="#main" class="nav-logo">BATTONAASJE</a>
-  <ul class="nav-links">
-    <li><a href="#regions">Regio's</a></li>
-    <li><a href="#about">Over mij</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="#blog">Blog</a></li>
-  </ul>
-  <button type="button" class="nav-hamburger" id="hamburger" aria-label="Menu openen of sluiten" aria-controls="mobile-menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
+<nav aria-label="Hoofdmenu">
+  <a href="/" class="nav-logo">BATTONAASJE</a>
+  <div class="nav-links">
+    <a href="#regions">Regio's</a>
+    <a href="#about">Over mij</a>
+    <a href="#contact">Contact</a>
+  </div>
 </nav>
 
-<div class="mobile-menu" id="mobile-menu">
-  <a href="#regions" onclick="closeMobileMenu()">Regio's</a>
-  <a href="#about" onclick="closeMobileMenu()">Over mij</a>
-  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
-  <a href="#blog" onclick="closeMobileMenu()">Blog</a>
-</div>
-
 <!-- HERO -->
-<section class="hero">
-  <p class="hero-tag">gecureerde fijne wijnen — friesland, nederland</p>
+<section class="hero" id="inhoud">
   <h1 class="hero-title">BATTONAASJE</h1>
-  <p class="hero-bio">
-    gevonden. gecureerd. gedeeld.
-  </p>
-  <a href="#regions" class="hero-cta">Ontdek de regio's</a>
-  <span class="hero-scroll">scroll naar beneden</span>
+  <p class="hero-bio">Gevonden. Gecureerd. Gedeeld.<br>Fijne wijnen die niet schreeuwen, maar fluisteren.</p>
+  <a href="#lijst" class="knop hero-cta">Zet mij op de wachtlijst</a>
 </section>
 
-<!-- REGIONS -->
-<section id="regions">
-  <div class="section-header">
-    <span class="section-num">01</span>
-    <h2 class="section-title">ONTDEK REGIO'S</h2>
-    <div class="section-line"></div>
-  </div>
-
+<!-- REGIO'S -->
+<section class="sectie" id="regions">
+  <h2 class="section-title">Ontdek de regio's</h2>
   <div class="regions-grid">
-
     <a class="region-card" href="/bourgogne/">
-      <img class="region-img" src="/images/burgundy.jpg" alt="Wijngaarden van Bourgogne" loading="lazy" decoding="async">
-      <div class="region-overlay">
-        <span class="region-country">Frankrijk</span>
-        <h3 class="region-title">Bourgogne</h3>
-        <span class="region-cta">Ontdek Bourgogne &rarr;</span>
-      </div>
+      <span class="region-kader"><img class="region-img" src="/images/burgundy-klein.jpg" alt="Wijngaarden van Bourgogne" loading="lazy" decoding="async"></span>
+      <span class="region-regel"><span class="region-title">Bourgogne</span><span class="region-country">Frankrijk</span></span>
     </a>
-
     <a class="region-card" href="/champagne/">
-      <img class="region-img" src="/images/champagne.jpg" alt="Wijngaarden van Champagne" loading="lazy" decoding="async">
-      <div class="region-overlay">
-        <span class="region-country">Frankrijk</span>
-        <h3 class="region-title">Champagne</h3>
-        <span class="region-cta">Ontdek Champagne &rarr;</span>
-      </div>
+      <span class="region-kader"><img class="region-img" src="/images/champagne-klein.jpg" alt="Wijngaarden van Champagne" loading="lazy" decoding="async"></span>
+      <span class="region-regel"><span class="region-title">Champagne</span><span class="region-country">Frankrijk</span></span>
     </a>
-
     <a class="region-card" href="/jura/">
-      <img class="region-img" src="/images/jura.jpg" alt="Wijngaarden van de Jura" loading="lazy" decoding="async">
-      <div class="region-overlay">
-        <span class="region-country">Frankrijk</span>
-        <h3 class="region-title">Jura</h3>
-        <span class="region-cta">Ontdek de Jura &rarr;</span>
-      </div>
+      <span class="region-kader"><img class="region-img" src="/images/jura-klein.jpg" alt="Wijngaarden van de Jura" style="object-position:center 72%" loading="lazy" decoding="async"></span>
+      <span class="region-regel"><span class="region-title">Jura</span><span class="region-country">Frankrijk</span></span>
     </a>
-
     <a class="region-card" href="/piemonte/">
-      <img class="region-img" src="/images/piedmonte.jpg" alt="Wijngaarden van Piemonte" loading="lazy" decoding="async">
-      <div class="region-overlay">
-        <span class="region-country">Italië</span>
-        <h3 class="region-title">Piemonte</h3>
-        <span class="region-cta">Ontdek Piemonte &rarr;</span>
-      </div>
+      <span class="region-kader"><img class="region-img" src="/images/piedmonte-klein.jpg" alt="Wijngaarden van Piemonte" style="object-position:center 62%" loading="lazy" decoding="async"></span>
+      <span class="region-regel"><span class="region-title">Piemonte</span><span class="region-country">Italië</span></span>
     </a>
-
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-header">
-    <span class="section-num">02</span>
-    <h2 class="section-title">OVER MIJ</h2>
-    <div class="section-line"></div>
+<!-- OVER MIJ -->
+<section class="sectie twee" id="about">
+  <!-- FOTO: vervang deze div door <img class="about-foto" src="/images/jouw-foto.jpg" alt="Kyran"> -->
+  <div class="about-foto">Foto volgt</div>
+  <div class="about-tekst">
+    <h2 class="section-title">Ik ben Kyran, assistent-sommelier uit Friesland</h2>
+    <p>Battonaasje is een knipoog naar <em>bâtonnage</em>: het roeren van de droesem tijdens de rijping. Dat geeft een wijn diepgang en karakter. Net als de wijnen die ik uitkies.</p>
+    <p>Ik ben 21, werk drie jaar in het vak en zoek flessen die een verhaal vertellen. Van de Jura tot de Moezel, van Bourgogne tot de Elzas.</p>
   </div>
+</section>
 
-  <div class="about-grid">
-    <div class="about-image-frame">
-      <div class="about-image-placeholder">
-        <span>foto volgt</span>
-      </div>
-      <div class="about-frame-corner tl"></div>
-      <div class="about-frame-corner br"></div>
-    </div>
-    <div class="about-content">
-      <h3 class="about-name">Battonaasje</h3>
-      <p class="about-role">Sommelier · Friesland · 21 jaar oud</p>
-      <p class="about-body">
-        Battonaasje is een gecureerde wijnselectie vanuit het hart van Friesland. 
-        De naam is een knipoog naar <em>bâtonnage</em> — het roeren van de droesem 
-        tijdens de rijping, een techniek die diepgang en karakter aan wijn geeft. 
-        Net als de wijnen die ik selecteer. <br><br>
-        Als assistent-sommelier en wijnliefhebber met drie jaar ervaring zoek ik naar flessen die een verhaal 
-        vertellen. Van de Jura tot de Moezel, van Bourgogne tot de Elzas. 
-        Wijnen die niet schreeuwen, maar fluisteren.
-      </p>
-      <div class="about-stats">
-        <div class="about-stat">
-          <div class="about-stat-num">3+</div>
-          <div class="about-stat-label">Jaar ervaring</div>
-        </div>
-        <div class="about-stat">
-          <div class="about-stat-num">21</div>
-          <div class="about-stat-label">Jaar oud</div>
-        </div>
-        <div class="about-stat">
-          <div class="about-stat-num">∞</div>
-          <div class="about-stat-label">Leergierigheid</div>
-        </div>
-        <div class="about-stat">
-          <div class="about-stat-num">FR</div>
-          <div class="about-stat-label">Friesland</div>
-        </div>
-      </div>
-    </div>
+<!-- WACHTLIJST -->
+<section class="sectie twee" id="lijst">
+  <div class="lijst-tekst">
+    <h2 class="section-title">De eerste honderd</h2>
+    <p>De eerste 100 mensen op de wachtlijst zien elk aanbod als eerste. Je koopt niets en je zit nergens aan vast.</p>
   </div>
+  <form class="email-form" action="https://formspree.io/f/mvzlyolj" method="POST" id="newsletter-form">
+    <input type="hidden" name="_subject" value="Wachtlijst aanmelding | Battonaasje">
+    <input type="hidden" name="lijst" value="wachtlijst">
+    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+    <div>
+      <label class="form-label" for="form-naam">Naam</label>
+      <input type="text" id="form-naam" name="naam" class="form-input" required maxlength="100" autocomplete="name">
+    </div>
+    <div>
+      <label class="form-label" for="form-email">E-mailadres</label>
+      <input type="email" id="form-email" name="email" class="form-input" required maxlength="254" autocomplete="email">
+    </div>
+    <label class="akkoord">
+      <input type="checkbox" name="toestemming" required value="Ja, mail mij over de start van Battonaasje en over het wijnaanbod. Afmelden kan in elke mail.">
+      <span>Ja, mail mij over de start van Battonaasje en over het wijnaanbod. Afmelden kan in elke mail.</span>
+    </label>
+    <button type="submit" class="knop" id="newsletter-btn">Zet mij op de lijst</button>
+    <p id="form-success" class="form-melding" role="status" style="display:none">Je staat op de lijst. Zodra Battonaasje begint, krijg je een mail.</p>
+    <p id="form-error" class="form-melding form-fout" role="alert" style="display:none">Je aanmelding is niet verstuurd. Controleer je internet en probeer het opnieuw.</p>
+    <p class="form-klein">Je naam en mailadres gebruik ik alleen voor deze lijst. Lees het <a href="/privacybeleid/">privacybeleid</a>.</p>
+  </form>
 </section>
 
 <!-- CONTACT -->
-<section id="contact">
-  <div class="section-header">
-    <span class="section-num">03</span>
-    <h2 class="section-title">CONTACT</h2>
-    <div class="section-line"></div>
-  </div>
-
-  <div class="contact-grid">
-    <div>
-      <p class="contact-text">
-        Interesse in een fles, een vraag over een wijn,<br>
-        of gewoon een goed gesprek over terroir?<br>
-        Stuur een bericht — ik hoor graag van je.
-      </p>
-      <div class="contact-links">
-        <a href="https://instagram.com/battonaasje" target="_blank" rel="noopener noreferrer" class="contact-link">
-          <span class="contact-link-label">Instagram</span>
-          <span class="contact-link-val">@battonaasje →</span>
-        </a>
-        <a href="mailto:kyran@battonaasje.nl" class="contact-link">
-          <span class="contact-link-label">E-mail</span>
-          <span class="contact-link-val">kyran@battonaasje.nl →</span>
-        </a>
-        <div class="contact-link" style="cursor:default;">
-          <span class="contact-link-label">Locatie</span>
-          <span class="contact-link-val">Friesland, Nederland</span>
-        </div>
-      </div>
-    </div>
-
-    <div>
-      <p class="form-label" style="margin-bottom:20px;">Schrijf je in voor de nieuwsbrief</p>
-      <form class="email-form" action="https://formspree.io/f/mvzlyolj" method="POST" id="newsletter-form">
-        <div>
-          <label class="form-label" for="form-naam">Naam</label>
-          <input type="text" id="form-naam" name="naam" class="form-input" placeholder="jouw naam" required autocomplete="name">
-        </div>
-        <div>
-          <label class="form-label" for="form-email">E-mailadres</label>
-          <input type="email" id="form-email" name="email" class="form-input" placeholder="jouw@email.nl" required autocomplete="email">
-        </div>
-        <input type="hidden" name="_subject" value="Nieuwsbrief aanmelding — Battonaasje">
-        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-        <button type="submit" class="form-submit" id="newsletter-btn">Inschrijven →</button>
-        <p id="form-success" style="display:none; font-size:11px; letter-spacing:2px; color:var(--faded); margin-top:12px;">Inschrijving ontvangen. Bedankt.</p>
-        <p id="form-error" style="display:none; font-size:11px; letter-spacing:2px; color:#a05040; margin-top:12px;">Er ging iets mis. Probeer het opnieuw.</p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- BLOG -->
-<section id="blog">
-  <div class="section-header">
-    <span class="section-num">04</span>
-    <h2 class="section-title">BLOG</h2>
-    <div class="section-line"></div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       BLOG TOEVOEGEN
-       1. Kopieer het blok hieronder
-       2. Plak het vóór de sluitende </div> van .blog-grid
-       3. Maak /blog/jouw-slug/ aan en kopieer /blog/template/ daarin
-
-       <article class="blog-card">
-         <div class="blog-date">Maand JJJJ</div>
-         <h3 class="blog-title">Titel van het bericht</h3>
-         <p class="blog-excerpt">Korte samenvatting — twee à drie zinnen die de lezer nieuwsgierig maken.</p>
-         <a href="/blog/jouw-slug/" class="blog-read">Lees meer &rarr;</a>
-       </article>
-       ═══════════════════════════════════════════════════════════ -->
-
-  <div class="blog-grid">
-
-    <article class="blog-card">
-      <div class="blog-date">Mei 2026</div>
-      <h3 class="blog-title">Lorem ipsum dolor sit amet consectetur</h3>
-      <p class="blog-excerpt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua — een handvol zinnen die de toon zetten.</p>
-      <a href="/blog/eerste-bericht/" class="blog-read">Lees meer &rarr;</a>
-    </article>
-
-    <article class="blog-card">
-      <div class="blog-date">April 2026</div>
-      <h3 class="blog-title">Ut enim ad minim veniam quis nostrud</h3>
-      <p class="blog-excerpt">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit.</p>
-      <a href="/blog/tweede-bericht/" class="blog-read">Lees meer &rarr;</a>
-    </article>
-
+<section class="sectie" id="contact">
+  <h2 class="section-title">Een vraag, of een goed gesprek over terroir?</h2>
+  <div class="contact-links">
+    <a href="mailto:kyran@battonaasje.nl">kyran@battonaasje.nl</a>
+    <a href="https://instagram.com/battonaasje" target="_blank" rel="noopener noreferrer">@battonaasje op Instagram</a>
   </div>
 </section>
 
 <!-- FOOTER -->
-<div class="footer-wrap">
 <footer>
   <div class="footer-logo">BATTONAASJE</div>
-  <div class="footer-meta">friesland · nederland · © 2026</div>
-  <a href="https://instagram.com/battonaasje" target="_blank" rel="noopener noreferrer" class="footer-ig">@battonaasje</a>
+  <div>Friesland, Nederland</div>
+  <a href="https://instagram.com/battonaasje" target="_blank" rel="noopener noreferrer">@battonaasje</a>
 </footer>
 <div class="footer-legal">
   <a href="/algemene-voorwaarden/">Algemene voorwaarden</a>
-  <span class="footer-legal-sep">·</span>
   <a href="/privacybeleid/">Privacybeleid</a>
-  <span class="footer-legal-sep">·</span>
   <a href="/retourbeleid/">Retourbeleid</a>
-  <span class="footer-legal-sep">·</span>
   <a href="/cookiebeleid/">Cookiebeleid</a>
-</div>
-<div class="footer-nix">
-  <a href="https://www.nix18.nl" target="_blank" rel="noopener noreferrer" class="nix18-btn">
-    <span class="nix18-badge">NIX</span>
-    onder 18 geen alcohol of tabak
-  </a>
-</div>
+  <a class="nix" href="https://www.nix18.nl" target="_blank" rel="noopener noreferrer"><strong>NIX18</strong> Geen alcohol onder de 18</a>
 </div>
 
 </main>
@@ -2094,56 +600,8 @@
   });
 
 
-  var hamburger = document.getElementById('hamburger');
-  var mobileMenu = document.getElementById('mobile-menu');
-
-  hamburger.addEventListener('click', function() {
-    var open = mobileMenu.classList.toggle('open');
-    hamburger.classList.toggle('open', open);
-    hamburger.setAttribute('aria-expanded', open);
-  });
-
-  function closeMobileMenu() {
-    mobileMenu.classList.remove('open');
-    hamburger.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
-  }
-
-  // Modal
-  function openModal(id) {
-    var backdrop = document.getElementById(id);
-    backdrop.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    var closeBtn = backdrop.querySelector('.modal-close');
-    if (closeBtn) closeBtn.focus();
-  }
-  function closeModal(id) {
-    document.getElementById(id).classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  document.querySelectorAll('.bottle-card[data-modal]').forEach(function(card) {
-    function openCardModal(e) {
-      if (e.target.closest('a')) return;
-      openModal(card.dataset.modal);
-    }
-    card.addEventListener('click', openCardModal);
-    card.addEventListener('keydown', function(e) {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      e.preventDefault();
-      openCardModal(e);
-    });
-  });
-  document.querySelectorAll('.modal-backdrop').forEach(function(backdrop) {
-    backdrop.addEventListener('click', function(e) {
-      if (e.target === backdrop) closeModal(backdrop.id);
-    });
-  });
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(function(m) { closeModal(m.id); });
-  });
-
   // Scroll fade-in (exclude hero section)
-  document.querySelectorAll('#regions .section-header, #contact .section-header, #about .section-header, #blog .section-header, .region-card, .contact-grid, .about-grid, .blog-grid').forEach(function(el) {
+  document.querySelectorAll('.region-card, .twee').forEach(function(el) {
     el.classList.add('reveal');
   });
   var observer = new IntersectionObserver(function(entries) {
@@ -2153,15 +611,10 @@
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.05 });
   document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
 
   updateMainInert();
-
-  // Nav shrink on scroll
-  window.addEventListener('scroll', function() {
-    document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 60);
-  }, { passive: true });
 
   function checkAge() {
     var day = parseInt(document.getElementById('age-day').value);
@@ -2196,7 +649,7 @@
     }
   }
 
-  // Newsletter form — async Formspree submission
+  // Wachtlijst — async Formspree submission
   var newsletterForm = document.getElementById('newsletter-form');
   if (newsletterForm) {
     newsletterForm.addEventListener('submit', function(e) {
@@ -2205,7 +658,8 @@
       var success = document.getElementById('form-success');
       var error = document.getElementById('form-error');
       btn.disabled = true;
-      btn.textContent = 'Bezig...';
+      btn.textContent = 'Even geduld';
+      error.style.display = 'none';
       fetch(newsletterForm.action, {
         method: 'POST',
         body: new FormData(newsletterForm),
@@ -2217,12 +671,12 @@
           success.style.display = 'block';
         } else {
           btn.disabled = false;
-          btn.textContent = 'Inschrijven →';
+          btn.textContent = 'Zet mij op de lijst';
           error.style.display = 'block';
         }
       }).catch(function() {
         btn.disabled = false;
-        btn.textContent = 'Inschrijven →';
+        btn.textContent = 'Zet mij op de lijst';
         error.style.display = 'block';
       });
     });
