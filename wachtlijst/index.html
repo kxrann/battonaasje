@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>De wachtlijst | Battonaasje</title>
-<meta name="description" content="De eerste 100 mensen op de wachtlijst van Battonaasje zien elk aanbod als eerste. Alleen voor 18 jaar en ouder.">
+<meta name="description" content="Meer vertel ik nog niet. De eerste 100 op de lijst horen het als eerste. Alleen voor 18 jaar en ouder.">
 <meta property="og:title" content="De wachtlijst van Battonaasje">
-<meta property="og:description" content="De eerste 100 mensen zien elk aanbod als eerste.">
+<meta property="og:description" content="De eerste 100 horen het als eerste.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://battonaasje.nl/wachtlijst/">
 <meta name="robots" content="noindex,nofollow">
@@ -43,9 +43,10 @@ header .wrap,footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-betw
 header a,footer a{min-height:44px;display:flex;align-items:center}
 header a{font-size:17px}
 header .logo{font-size:clamp(20px,1.8vw,25px);letter-spacing:.4em;text-decoration:none}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:56px clamp(40px,7vw,96px);padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(56px,7vw,96px)}
-.top>*{flex:1 1 320px;min-width:0}
-.top h1{font-size:clamp(46px,7vw,104px);line-height:1;letter-spacing:.04em;margin-bottom:28px}
+#pagina{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1;display:flex;align-items:center;justify-content:center}
+.top{width:100%;max-width:calc(480px + 2*clamp(20px,4vw,64px));padding-top:40px;padding-bottom:64px}
+.top h1{font-size:clamp(46px,5vw,72px);line-height:1;letter-spacing:.04em;margin-bottom:24px}
 .top h1:focus{outline:0}
 .intro{max-width:30em;font-size:clamp(18px,1.6vw,21px);margin-bottom:28px}
 #aanmelden{max-width:480px;display:flex;flex-direction:column;gap:22px}
@@ -64,25 +65,6 @@ a.knop{display:inline-flex;align-items:center;text-decoration:none}a.knop:hover{
 .val{position:absolute;left:-9999px}
 #gelukt .mail{overflow-wrap:anywhere}
 
-.vel{position:relative;overflow:hidden;background:var(--aged);border:1px solid var(--ghost);padding:32px clamp(22px,3vw,40px) 44px;transform:rotate(1.4deg)}
-.vel svg{position:absolute;right:-34px;bottom:-30px;width:230px;height:230px}
-.vel .kop{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:14px;font-size:16px}
-.vel .kop b{font:300 26px/1.2 var(--serif)}
-.vel i{display:block;position:relative;height:44px;border-bottom:1px solid var(--ghost)}
-.vel .naam{position:relative;height:52px;border-bottom:1px solid var(--ghost);display:flex;align-items:flex-end;padding-bottom:6px;font-size:24px;line-height:1.2;white-space:nowrap;overflow:hidden;color:var(--line)}
-.vel .naam.in{color:var(--ink)}
-.vel .naam::after{content:"";flex:none;width:12px;height:24px;margin-left:4px;background:var(--ink)}
-
-.zo{border-top:1px solid var(--ghost)}
-.zo .wrap,.wie .wrap{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(48px,6vw,80px)}
-h2{font-size:clamp(34px,4vw,58px);line-height:1.12;letter-spacing:.04em}
-.zo ol{list-style:none;display:flex;flex-wrap:wrap;gap:32px 40px;margin-top:36px}
-.zo li{flex:1 1 260px}
-.zo li span{font-size:16px;color:var(--soft)}
-.zo h3{letter-spacing:.03em;font-size:30px;line-height:1.15;margin:8px 0;color:var(--ink)}
-.wie{background:var(--aged)}
-.wie .wrap{display:flex;flex-wrap:wrap;gap:20px 96px}
-.wie h2{flex:1 1 280px}.wie p{flex:1 1 320px;min-width:0;max-width:34em}
 footer{background:var(--ink);color:var(--paper);font-size:16px;padding:12px 0}footer a:hover{color:var(--paper)}
 footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
 </style>
@@ -119,7 +101,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
     <div>
       <div id="inschrijven">
         <h1 tabindex="-1">De wachtlijst</h1>
-        <p class="intro">Ik zoek wijnen die niet schreeuwen, maar fluisteren. De eerste 100 mensen op deze lijst zien elk aanbod als eerste.</p>
+        <p class="intro">Ik zoek wijnen die niet schreeuwen, maar fluisteren. Meer vertel ik nog niet. De eerste 100 op deze lijst horen het als eerste.</p>
         <form id="aanmelden" action="https://formspree.io/f/mvzlyolj" method="POST" novalidate>
           <input type="hidden" name="_subject" value="Wachtlijst aanmelding | Battonaasje">
           <input type="hidden" name="lijst" value="wachtlijst">
@@ -149,38 +131,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
       <div id="gelukt" hidden>
         <h1 tabindex="-1">Je staat erop</h1>
         <p class="intro">Bedankt, <span id="dank-naam"></span>. Zodra Battonaasje begint, krijg je een mail op <span class="mail" id="dank-email"></span>.</p>
-        <p class="intro">Tot die tijd vertel ik op Instagram over de wijnen die ik proef.</p>
         <a class="knop" href="https://instagram.com/battonaasje" rel="noopener">Volg @battonaasje</a>
       </div>
     </div>
-
-    <div aria-hidden="true">
-      <div class="vel">
-        <svg viewBox="0 0 200 200" fill="none" stroke="#7b2f3b"><path d="M100 14c50-2 87 36 86 86-1 49-37 87-87 86-49-1-86-38-85-87 1-47 36-83 84-85z" stroke-width="5" opacity=".32"/><path d="M103 19c45 1 79 36 78 81-1 46-36 82-82 81-44-1-80-36-80-81 0-30 15-55 38-69" stroke-width="2" opacity=".4"/><path d="M178 66c12 29 9 62-10 88" stroke-width="8" opacity=".25" stroke-linecap="round"/></svg>
-        <div class="kop"><b>Battonaasje</b><span>de eerste 100</span></div>
-        <i></i><i></i>
-        <div class="naam" id="lijstnaam">jouw naam</div>
-        <i></i><i></i><i></i><i></i>
-      </div>
-    </div>
   </div>
-
-  <section class="zo" id="uitleg">
-    <div class="wrap">
-      <h2>Zo werkt het</h2>
-      <ol>
-        <li><span>1</span><h3>Je schrijft je in</h3><p>Je naam en mailadres zijn genoeg. Je koopt niets en je zit nergens aan vast.</p></li>
-        <li><span>2</span><h3>Je krijgt een mail bij de start</h3><p>Daarin staat hoe je meedoet. Tot die tijd krijg je geen reclame.</p></li>
-        <li><span>3</span><h3>Je ziet het aanbod als eerste</h3><p>Elke wijn kies ik zelf, met het verhaal van de maker erbij.</p></li>
-      </ol>
-    </div>
-  </section>
-  <section class="wie">
-    <div class="wrap">
-      <h2>Wie zit hierachter?</h2>
-      <p>Ik ben Kyran, assistent-sommelier uit Friesland. Battonaasje is een knipoog naar <em>bâtonnage</em>: het roeren van de droesem tijdens de rijping, waardoor een wijn meer diepgang krijgt.</p>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -224,11 +178,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
     open(true);
   });
 
-  $('naam').addEventListener('input', function () {
-    var n = this.value.trim();
-    $('lijstnaam').textContent = n || 'jouw naam';
-    $('lijstnaam').classList.toggle('in', !!n);
-  });
   function fout(id, tekst) {
     $('fout-' + id).textContent = tekst;
     if (tekst) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
@@ -258,7 +207,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
       $('dank-naam').textContent = naam;
       $('dank-email').textContent = email;
       $('inschrijven').hidden = true;
-      $('uitleg').hidden = true;
       $('gelukt').hidden = false;
       $('gelukt').querySelector('h1').focus();
     }).catch(function () {
